@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VK Music Studio</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="" class="logo" />
+        <div>
+          <div class="title">VK Music Studio</div>
+          <div class="ver">v1.0.0 · + FckCensor 0.5.6</div>
+        </div>
+      </div>
+      <button id="masterToggle" class="switch" title="Включить/выключить дизайн"></button>
+    </header>
+
+    <div id="notVkBanner" class="banner hidden">
+      <div>Откройте вкладку ВК Музыки, чтобы управлять треками с любой вкладки.</div>
+      <button id="openVkBtn" class="btn small primary">Открыть VK Музыку</button>
+    </div>
+
+    <main class="main">
+      <!-- Live Cover-Colored Now-Playing Mini Controller -->
+      <section id="npCard" class="np-card">
+        <div id="npBlur" class="np-blur"></div>
+        <div class="np-content">
+          <div class="np-top">
+            <button id="npOpenBtn" class="np-track" title="Перейти ко вкладке ВК">
+              <div id="npCover" class="np-cover">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="np-meta">
+                <div class="np-kicker">СЕЙЧАС ИГРАЕТ</div>
+                <div id="npTitle" class="np-title">Ничего не играет</div>
+                <div id="npArtist" class="np-artist">Включите трек в ВК Музыке</div>
+              </div>
+            </button>
+            <button id="jumpVkBtn" class="jump-btn hidden" title="Перейти на вкладку с музыкой">К ВК</button>
+          </div>
+
+          <div class="np-progress">
+            <span id="npCur" class="np-time">0:00</span>
+            <input id="npSeek" class="np-range" type="range" min="0" max="1000" value="0" />
+            <span id="npDur" class="np-time">0:00</span>
+          </div>
+
+          <div class="np-controls">
+            <button id="btnShuffle" class="np-icon" title="Перемешать">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button id="btnPrev" class="np-icon" title="Предыдущий">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button id="btnPlay" class="np-play" title="Пауза / Воспроизвести">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button id="btnNext" class="np-icon" title="Следующий">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button id="btnRepeat" class="np-icon" title="Повтор трека">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <button id="btnLike" class="np-icon" title="Добавить / удалить">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+
+          <div class="np-vol">
+            <button id="btnMute" class="np-icon sm" title="Без звука">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <input id="npVol" class="np-range" type="range" min="0" max="100" value="80" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Compact 3-tool bar -->
+      <div class="tools-row">
+        <button id="openDrawerBtn" class="btn tool-btn" title="Открыть панель настроек">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Настройки</span>
+        </button>
+        <button id="startPickerBtn" class="btn tool-btn" title="Скрыть блок на странице">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+          <span>Пипетка</span>
+        </button>
+        <button id="openPipBtn" class="btn tool-btn" title="Мини-плеер поверх окон">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="8" height="7" rx="1" fill="currentColor"/></svg>
+          <span>PiP</span>
+        </button>
+      </div>
+
+      <!-- Quick Track Utilities -->
+      <section class="sec">
+        <div class="sec-title">Быстрые действия с треком</div>
+        <div class="tools-row">
+          <button id="copyTrackBtn" class="btn small">Копировать</button>
+          <button id="ytSearchBtn" class="btn small">YouTube</button>
+          <button id="geniusSearchBtn" class="btn small">Genius</button>
+        </div>
+      </section>
+
+      <!-- Sleep Timer -->
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-title">Таймер сна</div>
+          <span id="sleepStatus" class="sleep-status">Выкл</span>
+        </div>
+        <div class="sleep-pills" id="sleepPills">
+          <button class="pill active" data-sleep="0">Выкл</button>
+          <button class="pill" data-sleep="15">15м</button>
+          <button class="pill" data-sleep="30">30м</button>
+          <button class="pill" data-sleep="60">60м</button>
+          <button class="pill" data-sleep="-1">Трек</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>FckCensor VK v0.5.6 · встроен</span>
+      <span class="hint">Alt+Shift+D</span>
+    </footer>
+
+    <script src="../content/defaults.js"></script>
+    <script src="../content/color-utils.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
