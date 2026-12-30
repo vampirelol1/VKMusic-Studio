@@ -677,7 +677,7 @@
             <div class="brand">
               <span class="brand-dot"></span>
               <span class="brand-name">VK Music Studio</span>
-              <span class="brand-ver">v1.0.0</span>
+              <span class="brand-ver">v1.0.1</span>
             </div>
             <button class="close-btn" data-action="close-drawer" title="Закрыть">${ICONS.close}</button>
           </div>
@@ -944,7 +944,7 @@
       <div class="slot-card" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);">
         <div class="slot-head">
           <div style="font-size:14px;font-weight:800;">FckCensor VK</div>
-          <span class="slot-badge" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">Встроен · v0.5.6</span>
+          <span class="slot-badge" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.16);">Встроен · v0.6.0</span>
         </div>
         <div class="row-desc">
           Треков в списке: <b>${fckState.remoteCount}</b> · Названий: <b>${fckState.namesCount}</b>

@@ -14,12 +14,12 @@ const colorUtils = require(path.join(rootDir, 'content', 'color-utils.js'));
 const lyricsParser = require(path.join(rootDir, 'content', 'lyrics-parser.js'));
 const blockHider = require(path.join(rootDir, 'content', 'block-hider.js'));
 
-test('manifest.json is valid MV3 v1.0.0 with integrated FckCensor v0.5.6, both vk.ru and vk.com, and all files exist', () => {
+test('manifest.json is valid MV3 v1.0.1 with integrated FckCensor v0.6.0, both vk.ru and vk.com, and all files exist', () => {
   const manifestPath = path.join(rootDir, 'manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
   assert.equal(manifest.commands['toggle-element-picker'].suggested_key.default, 'Alt+Shift+X');
   for (const perm of ['storage', 'alarms', 'unlimitedStorage', 'declarativeNetRequestWithHostAccess']) {
     assert.ok(manifest.permissions.includes(perm), `Missing permission: ${perm}`);
@@ -359,7 +359,7 @@ test('13-bug audit fixes: sliders, hotkeys, fullscreen settings, covers, anchor 
   assert.ok(themeSrc.includes("const wpSurface = isLight ? 'rgba(255, 255, 255, 0.80)'"), 'theme-engine must use light panel surface over custom wallpaper in light themes');
   assert.ok(!themeSrc.includes('html[data-vkms-active="1"] .tt_w::before,\nhtml[data-vkms-active="1"] .tt_w::after'), 'theme-engine must not paint both top and bottom borders on tooltip arrows');
 
-  assert.ok(storeSrc.includes("version: '1.0.0'"), 'store.js exportJson must report v1.0.0');
+  assert.ok(storeSrc.includes("version: '1.0.1'"), 'store.js exportJson must report v1.0.1');
   assert.ok(swSrc.includes('lastFocusedWindow: true'), 'service-worker commands must query lastFocusedWindow');
   assert.ok(drawerSrc.includes('target.blur()') && drawerSrc.includes("e.key !== 'Enter' && e.key !== ' '"), 'settings-drawer must blur range inputs and support keyboard selection for theme cards');
 });
@@ -511,5 +511,13 @@ test('VK 2026 live player bar fixes: exact isSynth, VK Next exclusion, VKUI anch
   assert.ok(stageSrc.includes('vkuiIcon--shuffle_outline_24') && !stageSrc.includes('parseFloat(br) >= rect.width * 0.45'), 'findPlayerCoverElement must support 24px rounded covers and VK 2026 VKUI icons');
 
   const readmeSrc = fs.readFileSync(path.join(rootDir, 'README.md'), 'utf8');
-  assert.ok(readmeSrc.includes('1.0.0') && readmeSrc.includes('FckCensor'), 'README.md must describe v1.0.0 and integrated FckCensor');
+  assert.ok(readmeSrc.includes('1.0.1') && readmeSrc.includes('FckCensor') && readmeSrc.includes('0.6.0'), 'README.md must describe v1.0.1 and integrated FckCensor v0.6.0');
+
+  const fckBgSrc = fs.readFileSync(path.join(rootDir, 'modules', 'fckcensor', 'background.js'), 'utf8');
+  assert.ok(fckBgSrc.includes('SECONDARY_LIST_URL') && fckBgSrc.includes('mergeYandexCandidates') && fckBgSrc.includes('fetchSecondaryYandexList'), 'FckCensor background.js must include 0.6.0 dual-list support');
+  assert.ok(fckBgSrc.includes('Neutralized inside VK Music Studio'), 'FckCensor background.js must keep syncActionIcon neutralized');
+
+  const fckInjectSrc = fs.readFileSync(path.join(rootDir, 'modules', 'fckcensor', 'inject.js'), 'utf8');
+  assert.ok(fckInjectSrc.includes('durationMatches') && fckInjectSrc.includes('NON_MY_MUSIC_URL') && fckInjectSrc.includes('NON_MY_MUSIC_SECTION'), 'FckCensor inject.js must include 0.6.0 duration and My Music filtering improvements');
+  assert.ok(fckInjectSrc.includes('window.__VKMS_MY_AUDIO_IDS__') && fckInjectSrc.includes('window.__VKMS_FCK_SAVED__') && fckInjectSrc.includes('insertByAnchorOrDate'), 'FckCensor inject.js must preserve all custom VKMS hooks');
 });

@@ -76,7 +76,7 @@
     modules: {
       fckCensorSlot: {
         enabled: true,
-        versionHint: '0.5.6',
+        versionHint: '0.6.0',
         integrated: true,
       },
     },
@@ -551,7 +551,7 @@
         if (typeof partial.modules.fckCensorSlot.enabled === 'boolean') {
           base.modules.fckCensorSlot.enabled = partial.modules.fckCensorSlot.enabled;
         }
-        base.modules.fckCensorSlot.versionHint = '0.5.6';
+        base.modules.fckCensorSlot.versionHint = '0.6.0';
       }
     }
 

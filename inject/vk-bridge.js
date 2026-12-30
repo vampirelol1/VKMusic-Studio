@@ -5,7 +5,7 @@
    * VK Music Studio — MAIN-World Player Bridge (inject/vk-bridge.js)
    *
    * Strictly non-destructive: NEVER overwrites window.fetch or XMLHttpRequest,
-   * so it coexists cleanly with FckCensor VK v0.5.6 and any other audio extensions.
+   * so it coexists cleanly with FckCensor VK v0.6.0 and any other audio extensions.
    */
 
   if (window.__VKMS_BRIDGE_INSTALLED__) return;
